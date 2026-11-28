@@ -116,63 +116,6 @@
             color: #000;
         }
 
-        .admin-panel {
-            display: none;
-            max-width: 1200px;
-            width: 90%;
-            margin: 20px auto;
-            padding: 22px;
-            background: rgba(16, 28, 24, 0.95);
-            border: 2px solid var(--accent-green);
-            border-radius: 20px;
-        }
-
-        .admin-panel.active { display: block; }
-
-        .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-            padding-bottom: 12px;
-        }
-
-        .admin-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .admin-field label {
-            display: block;
-            font-size: 0.76rem;
-            color: #a3e6be;
-            margin-bottom: 4px;
-            font-weight: 600;
-        }
-
-        .admin-input {
-            width: 100%;
-            background: rgba(0, 0, 0, 0.55);
-            border: 1px solid var(--border-glass);
-            color: #fff;
-            padding: 9px 12px;
-            border-radius: 10px;
-            font-size: 0.86rem;
-        }
-
-        .admin-btn {
-            background: var(--accent-green);
-            color: #000;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 10px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
         .hero {
             max-width: 1200px;
             width: 90%;
@@ -287,7 +230,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 6px;
             margin-top: 10px;
         }
 
@@ -301,18 +243,7 @@
             background: linear-gradient(135deg, var(--accent-pink), #b5179e);
             border: none;
             color: #fff;
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 0.82rem;
-        }
-
-        .direct-wa-btn {
-            background: #25D366;
-            border: none;
-            color: #fff;
-            padding: 8px 12px;
+            padding: 8px 14px;
             border-radius: 10px;
             font-weight: 600;
             cursor: pointer;
@@ -381,35 +312,6 @@
             cursor: pointer;
         }
 
-        .form-input {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-glass);
-            color: #fff;
-            padding: 10px;
-            border-radius: 10px;
-            margin-bottom: 8px;
-            font-size: 0.85rem;
-        }
-
-        .wa-checkout-btn {
-            width: 100%;
-            background: linear-gradient(135deg, #25D366, #128C7E);
-            border: none;
-            color: #fff;
-            padding: 14px;
-            border-radius: 14px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
-            margin-top: 10px;
-        }
-
-        .wa-checkout-btn:hover {
-            filter: brightness(1.1);
-        }
-
         footer {
             max-width: 1200px;
             width: 90%;
@@ -442,28 +344,10 @@
     </div>
 </header>
 
-<!-- Panel Admin -->
-<section class="admin-panel" id="adminPanel">
-    <div class="admin-header">
-        <h3 style="color: var(--accent-green);">🛠️ Panel Kawalan Seller</h3>
-        <button class="admin-btn" style="background:#ff2a55; color:#fff;" onclick="toggleAdminPanel()">Tutup Panel</button>
-    </div>
-
-    <div class="admin-grid">
-        <div class="admin-field">
-            <label>Nombor WhatsApp Seller (Format: 601XXXXXXXX)</label>
-            <input type="text" id="sellerPhoneInput" class="admin-input" placeholder="cth: 60123456789">
-        </div>
-        <div class="admin-field" style="display:flex; align-items:flex-end;">
-            <button class="admin-btn" onclick="saveSellerPhone()">💾 Simpan No. Seller</button>
-        </div>
-    </div>
-</section>
-
 <section class="hero">
     <span class="badge-futuristic">✨ KAFE MINI &amp; PASTRI EKSKLUSIF KUANTAN</span>
     <h2 style="margin: 10px 0;">Kejutan Manis, Cheesetart Buncit &amp; Kek Custom Ikut Bajet Anda</h2>
-    <p style="color: var(--text-muted);">Pilih menu, masukkan ke dalam troli, dan tekan <strong>Hantar Pesanan ke Seller (WhatsApp)</strong>!</p>
+    <p style="color: var(--text-muted);">Pilih menu kegemaran anda dan tambah ke dalam troli.</p>
 </section>
 
 <section class="controls-bar">
@@ -479,7 +363,6 @@
 
 <main class="menu-grid" id="menuGrid"></main>
 
-<!-- Modal Troli & Borang Pesanan WhatsApp -->
 <div class="cart-modal" id="cartModal">
     <div class="cart-header">
         <h3>🛒 Troli Pesanan Anda</h3>
@@ -489,40 +372,18 @@
     <div class="cart-items" id="cartItems"></div>
 
     <div style="border-top: 1px dashed var(--border-glass); padding-top: 12px;">
-        <h4 style="color: var(--accent-gold); margin-bottom: 8px;">📋 Maklumat Pembeli</h4>
-        <input type="text" id="custName" class="form-input" placeholder="Nama Penuh Pembeli *">
-        <input type="tel" id="custPhone" class="form-input" placeholder="No. Telefon WhatsApp *">
-        
-        <select id="checkoutMode" class="form-input" onchange="toggleAddressBox()">
-            <option value="Penghantaran (Delivery)">🚚 Penghantaran (Delivery)</option>
-            <option value="Ambil Sendiri (Self-Pickup)">🏪 Ambil Sendiri (Self-Pickup)</option>
-        </select>
-
-        <input type="text" id="custAddress" class="form-input" placeholder="Alamat Penghantaran Penuh">
-
-        <select id="paymentMethod" class="form-input">
-            <option value="Touch 'n Go eWallet / QR">💳 Touch 'n Go eWallet / QR</option>
-            <option value="Pindahan Bank (Online Transfer)">🏦 Pindahan Bank (Online Transfer)</option>
-            <option value="Tunai Masa Ambil (COD/Pickup)">💵 Tunai Masa Ambil / Delivery</option>
-        </select>
-
         <div style="display:flex; justify-content:space-between; margin:10px 0; font-weight:bold;">
             <span>Jumlah Keseluruhan:</span>
             <span style="color:var(--accent-gold);">RM <span id="cartModalTotal">0.00</span></span>
         </div>
-
-        <button class="wa-checkout-btn" onclick="sendWhatsAppOrder()">
-            📲 Hantar Pesanan ke Seller (WhatsApp)
-        </button>
     </div>
 </div>
 
 <footer>
-    <p>© Idaleecious Bakery. Pesanan Mudah Direct ke Seller WhatsApp.</p>
+    <p>© Idaleecious Bakery. Hak Cipta Terpelihara.</p>
 </footer>
 
 <script>
-    // Data Produk Asal
     const menuItems = [
         { id: 1, name: "Tart Telur", price: 22.00, cat: "Cheesetart", tag: "Hot Bajet", img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400", desc: "10 biji cheesetart buncit dengan inti padu manis berlemak." },
         { id: 2, name: "Kek Cheesetart Buncit", price: 35.00, cat: "Cheesetart", tag: "Popular", img: "https://images.unsplash.com/photo-1535141192574-5d4897c13136?w=400", desc: "Kek keju buncit saiz 6 inci pelbagai perasa topping." },
@@ -531,9 +392,6 @@
 
     let cart = [];
     let currentCat = "Semua";
-    let sellerPhone = localStorage.getItem("idaleecious_seller_phone") || "60123456789";
-
-    document.getElementById("sellerPhoneInput").value = sellerPhone;
 
     function renderMenu() {
         const grid = document.getElementById("menuGrid");
@@ -560,10 +418,7 @@
                     <div>
                         <div class="card-footer">
                             <span class="price">RM ${item.price.toFixed(2)}</span>
-                            <div>
-                                <button class="add-btn" onclick="addToCart(${item.id})">+ Troli</button>
-                                <button class="direct-wa-btn" onclick="directOrderWA(${item.id})">📲 Pesan</button>
-                            </div>
+                            <button class="add-btn" onclick="addToCart(${item.id})">+ Troli</button>
                         </div>
                     </div>
                 </div>
@@ -644,94 +499,6 @@
         document.getElementById("cartModal").classList.toggle("open");
     }
 
-    function toggleAddressBox() {
-        const mode = document.getElementById("checkoutMode").value;
-        const addressInput = document.getElementById("custAddress");
-        if (mode.includes("Self-Pickup")) {
-            addressInput.style.display = "none";
-        } else {
-            addressInput.style.display = "block";
-        }
-    }
-
-    // Fungsi Utama: Hantar Pesanan Ke Seller WhatsApp
-    function sendWhatsAppOrder() {
-        const name = document.getElementById("custName").value.trim();
-        const phone = document.getElementById("custPhone").value.trim();
-        const mode = document.getElementById("checkoutMode").value;
-        const address = document.getElementById("custAddress").value.trim();
-        const payment = document.getElementById("paymentMethod").value;
-
-        if (cart.length === 0) {
-            alert("Troli anda kosong! Sila tambah barang sebelum membuat pesanan.");
-            return;
-        }
-
-        if (!name || !phone) {
-            alert("Sila isi Nama Penuh dan No. Telefon anda terlebih dahulu!");
-            return;
-        }
-
-        if (mode.includes("Delivery") && !address) {
-            alert("Sila masukkan alamat penghantaran anda.");
-            return;
-        }
-
-        let msg = `*TEMPAHAN BARU - IDALEECIOUS* 🧁\n`;
-        msg += `----------------------------------\n`;
-        msg += `👤 *Nama:* ${name}\n`;
-        msg += `📞 *No. Tel:* ${phone}\n`;
-        msg += `🚚 *Mod Pesanan:* ${mode}\n`;
-        if (mode.includes("Delivery")) {
-            msg += `📍 *Alamat:* ${address}\n`;
-        }
-        msg += `💳 *Kaedah Bayaran:* ${payment}\n\n`;
-        msg += `🛒 *SENARAI PESANAN:*\n`;
-
-        let total = 0;
-        cart.forEach((item, idx) => {
-            const sub = item.price * item.qty;
-            total += sub;
-            msg += `${idx + 1}. *${item.name}* (x${item.qty}) - RM ${sub.toFixed(2)}\n`;
-        });
-
-        msg += `\n💰 *JUMLAH KESELURUHAN: RM ${total.toFixed(2)}*\n`;
-        msg += `----------------------------------\n`;
-        msg += `Saya nak sahkan pesanan ini. Terima kasih!`;
-
-        const cleanPhone = sellerPhone.replace(/[^0-9]/g, '');
-        const url = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(msg)}`;
-        window.open(url, "_blank");
-    }
-
-    // Pesan Direct 1 Barang ke WhatsApp
-    function directOrderWA(id) {
-        const item = menuItems.find(m => m.id === id);
-        let msg = `*PESANAN DIRECT - IDALEECIOUS* 🧁\n\n`;
-        msg += `Saya berminat nak pesan:\n`;
-        msg += `📌 *${item.name}* (1 unit)\n`;
-        msg += `💰 *Harga:* RM ${item.price.toFixed(2)}\n\n`;
-        msg += `Boleh bantu saya untuk tindakan lanjut? Terima kasih!`;
-
-        const cleanPhone = sellerPhone.replace(/[^0-9]/g, '');
-        const url = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(msg)}`;
-        window.open(url, "_blank");
-    }
-
-    function toggleAdminPanel() {
-        document.getElementById("adminPanel").classList.toggle("active");
-    }
-
-    function saveSellerPhone() {
-        const val = document.getElementById("sellerPhoneInput").value.trim();
-        if (val) {
-            sellerPhone = val;
-            localStorage.setItem("idaleecious_seller_phone", val);
-            alert("Nombor WhatsApp Seller berjaya dikemas kini!");
-        }
-    }
-
-    // Inisialisasi
     renderMenu();
 </script>
 </body>
